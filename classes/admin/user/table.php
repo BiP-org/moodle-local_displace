@@ -84,7 +84,7 @@ class table extends table_sql {
         $yesno = ['confirmed', 'deleted', 'emailstop', 'suspended'];
         foreach ($yesno as $field) {
             $this->set_column_options($field,
-                sql_column: $field,
+                wrap: 50,
                 select_options: [
                     1 => get_string('yes'),
                     0 => get_string('no'),
@@ -98,16 +98,7 @@ class table extends table_sql {
         return $OUTPUT->user_picture($row, array('size' => 35));
     }
 
-    public function col_firstname($row) {
-        return $row->firstname;
-    }
-
-    public function col_lastname($row) {
-        return $row->lastname;
-    }
-
     public function col_email($row) {
-        global $OUTPUT, $USER;
         if ($this->is_downloading()) {
             return $row->email;
         }
@@ -129,23 +120,6 @@ class table extends table_sql {
             return get_string('never');
         }
     }
-
-    public function col_confirmed($row) {
-        return $row->confirmed ? get_string('yes') : get_string('no');
-    }
-
-    public function col_deleted($row) {
-        return $row->deleted ? get_string('yes') : get_string('no');
-    }
-
-    public function col_emailstop($row) {
-        return $row->emailstop ? get_string('yes') : get_string('no');
-    }
-
-    public function col_suspended($row) {
-        return $row->suspended ? get_string('yes') : get_string('no');
-    }
-
 
     public function col_actions($row) {
         global $CFG, $OUTPUT, $PAGE, $USER;

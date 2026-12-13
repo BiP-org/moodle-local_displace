@@ -26,25 +26,21 @@ require_login();
 
 $categoryid = optional_param('categoryid', 0, PARAM_INT);
 
-$topcategory = (object)[
-    'id' => 0,
-    'name' => !empty($CFG->fullname) ? $CFG->fullname : 'root',
-    'parent' => -1,
-    'path' => '/',
-];
-
-if (!empty($categoryid)) {
-    $category = $DB->get_record('course_categories', ['id' => $categoryid], '*', MUST_EXIST);
-} else {
-    $category = $topcategory;
+// Same access rule as /course/management.php, which this page replaces.
+if (!\core_course_category::has_capability_on_any(['moodle/category:manage', 'moodle/course:create'])) {
+    redirect(new \moodle_url('/course/index.php', $categoryid ? ['categoryid' => $categoryid] : []));
 }
+
+// get() throws an exception if the user is not allowed to see the category. The top level is always
+// allowed, because a user may only have rights in some of the categories and the list below is filtered.
+$category = $categoryid ? \core_course_category::get($categoryid) : \core_course_category::top();
 
 $urlparams = array('categoryid' => $category->id);
 $PAGE->set_context(\context_system::instance());
 $PAGE->set_url('/local/displace/coursecat/management.php', $urlparams);
 
-$PAGE->set_title($category->name);
-$PAGE->set_heading($category->name);
+$PAGE->set_title($category->get_formatted_name());
+$PAGE->set_heading($category->get_formatted_name());
 
 $ccurl = new \moodle_url('/admin/search.php', []);
 $PAGE->navbar->add(get_string('administrationsite'), $ccurl);
@@ -55,29 +51,38 @@ $PAGE->navbar->add(get_string('courses', 'core'), $ccurl);
 $ccurl = new \moodle_url('/local/displace/coursecat/management.php', []);
 $PAGE->navbar->add(get_string('coursecatmanagement', 'core'), $ccurl);
 
-if (!empty($category->id)) {
-    $paths = explode('/', $category->path);
-    array_shift($paths);
-    list($insql, $inparams) = $DB->get_in_or_equal($paths);
-    $sql = "SELECT * FROM {course_categories} WHERE id $insql ORDER BY depth ASC";
-    $categories = $DB->get_records_sql($sql, $inparams);
-    foreach ($categories as $_category) {
-        $PAGE->url->param('category', $_category->id);
-        $PAGE->navbar->add($_category->name, $PAGE->url);
+if ($category->id) {
+    foreach ([...$category->get_parents(), $category->id] as $pathid) {
+        // Leave out parents which the user is not allowed to see.
+        $pathcategory = \core_course_category::get($pathid, IGNORE_MISSING);
+        if ($pathcategory) {
+            $PAGE->navbar->add($pathcategory->get_formatted_name(), new \moodle_url($PAGE->url, ['categoryid' => $pathid]));
+        }
     }
 }
 
-$categories = $DB->get_records('course_categories', ['parent' => $category->id], 'name ASC');
-$courses = $DB->get_records('course', ['category' => $category->id], 'fullname ASC');
+// get_children() and get_courses() only return what the user is allowed to see.
+$categories = [];
+foreach ($category->get_children(['sort' => ['name' => 1]]) as $child) {
+    $categories[] = [
+        'id' => $child->id,
+        'name' => $child->name,
+        'idnumber' => $child->idnumber,
+        'contextid' => $child->get_context()->id,
+    ];
+}
 
-foreach ($categories as $category) {
-    $ctx = \context_coursecat::instance($category->id);
-    $category->contextid = $ctx->id;
+$courses = [];
+foreach ($category->get_courses(['sort' => ['fullname' => 1]]) as $course) {
+    $courses[] = [
+        'id' => $course->id,
+        'fullname' => $course->fullname,
+    ];
 }
 
 $params = [
-    'categories' => array_values($categories),
-    'courses' => array_values($courses),
+    'categories' => $categories,
+    'courses' => $courses,
 ];
 
 echo $OUTPUT->header();

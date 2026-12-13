@@ -58,7 +58,7 @@ class hook_callbacks {
                 if (!empty(get_config('local_displace', 'coursecat_enabled'))) {
                     if (
                         (is_siteadmin() && !empty(get_config('local_displace', 'coursecat_enabled_admin')))
-                        || (is_siteadmin() && !empty(get_config('local_displace', 'coursecat_enabled_user')))
+                        || (!is_siteadmin() && !empty(get_config('local_displace', 'coursecat_enabled_user')))
                     ) {
                         $url = "/local/displace/coursecat/management.php?" . $_SERVER['QUERY_STRING'];
                         redirect($url);

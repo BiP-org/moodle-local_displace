@@ -44,6 +44,12 @@ if ($courseid) {
     $PAGE->navbar->add(get_string('coursecompetencies', 'tool_lp'), $ccurl);
     $PAGE->navbar->add(get_string('addcoursecompetencies', 'tool_lp'), $PAGE->url);
 } else {
+    // Used by competencies_form_element, which has no course.
+    require_login(null, false);
+    // Guests are logged in without an account, so for them the page would still be public.
+    if (isguestuser()) {
+        throw new \moodle_exception('noguest');
+    }
     $PAGE->set_context(\context_system::instance());
 }
 
