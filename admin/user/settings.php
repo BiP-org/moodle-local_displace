@@ -42,8 +42,7 @@ class settings {
                 'local_displace/admin_user_enabled',
                 get_string('admin:user:setting:enabled', 'local_displace'),
                 '',
-                '',
-                PARAM_INT
+                ''
             )
         );
     }

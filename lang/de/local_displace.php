@@ -42,7 +42,6 @@ $string['competency:setting:enabled'] = 'Aktiviere diese Ersetzung';
 
 $string['coursecat:setting'] = 'Kursbereiche';
 $string['coursecat:setting:description'] = 'Ersetze die Kursbereichsverwaltung';
-$string['coursecat:setting:enabled'] = 'Aktiviere diese Ersetzung';
 $string['coursecat:setting:enabled_admin'] = 'Administrator/innen umleiten';
 $string['coursecat:setting:enabled_user'] = 'Nutzer/innen umleiten';
 
@@ -54,7 +53,3 @@ $string['notifications:setting:enabled'] = 'Aktiviere diese Ersetzung';
 
 $string['pluginname'] = 'Displace';
 $string['privacy:metadata'] = 'Es werden in diesem Plugin keine personenbezogenen Daten gespeichert.';
-
-$string['question:setting'] = 'Fragensammlung';
-$string['question:setting:description'] = 'Ersetze die Fragensammlung';
-$string['question:setting:enabled'] = 'Aktiviere diese Ersetzung';
