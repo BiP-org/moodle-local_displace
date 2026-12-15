@@ -99,10 +99,8 @@ class table extends table_sql {
     }
 
     public function col_email($row) {
-        if ($this->is_downloading()) {
-            return $row->email;
-        }
-        return "<a href=\"mailto:{$row->email}\">{$row->email}</a>";
+        // Escapes the address, downloads get it without the link.
+        return $this->format_col_content($row->email, 'mailto:' . $row->email);
     }
 
     public function col_firstaccess($row) {
