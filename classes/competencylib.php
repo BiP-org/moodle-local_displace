@@ -141,6 +141,11 @@ class competencylib {
     }
 
     public static function render_competency_selector_tree($courseid, $frameworkid) {
+        global $DB;
+
+        // The selector only offers visible frameworks, so hidden ones must not be readable through their id either.
+        $DB->get_record('competency_framework', ['id' => $frameworkid, 'visible' => 1], 'id', MUST_EXIST);
+
         $competenciesByParent = static::get_competencies_grouped_by_parent($frameworkid);
 
         $canselect = (int)get_config('local_displace', 'competency_canselect');
@@ -180,6 +185,7 @@ class competencylib {
             return $OUTPUT->render_from_template('local_displace/competency/coursecompetenciesadd_tree_item', $params);
         };
 
-        return $renderItems($competenciesByParent[0]);
+        // A framework without competencies has no top level.
+        return $renderItems($competenciesByParent[0] ?? []);
     }
 }

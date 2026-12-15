@@ -45,7 +45,6 @@ $string['competency:setting:enabled'] = 'Enable this displacement';
 
 $string['coursecat:setting'] = 'Course Categories';
 $string['coursecat:setting:description'] = 'Displace the course management page';
-$string['coursecat:setting:enabled'] = 'Enable this displacement';
 $string['coursecat:setting:enabled_admin'] = 'Redirect admin users';
 $string['coursecat:setting:enabled_user'] = 'Redirect ordinary users';
 
@@ -57,7 +56,3 @@ $string['notifications:setting:enabled'] = 'Enable this displacement';
 
 $string['pluginname'] = 'Displace';
 $string['privacy:metadata'] = 'No personal data is stored with this plugin.';
-
-$string['question:setting'] = 'Question Bank';
-$string['question:setting:description'] = 'Displace the question bank';
-$string['question:setting:enabled'] = 'Enable this displacement';

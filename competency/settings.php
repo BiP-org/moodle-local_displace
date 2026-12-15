@@ -42,8 +42,7 @@ class settings {
                 'local_displace/competency_enabled',
                 get_string('competency:setting:enabled', 'local_displace'),
                 '',
-                '',
-                PARAM_INT
+                ''
             )
         );
         $settings->add(

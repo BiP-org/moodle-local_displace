@@ -23,11 +23,12 @@
 
 defined('MOODLE_INTERNAL') || die;
 
-$plugin->version  = 2024121200;
+$plugin->version  = 2026121500;
 $plugin->requires = 2018051700;
 $plugin->component = 'local_displace';
 $plugin->release = '0.3';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->dependencies = [
-    'local_table_sql' => 2023102300,
+    // format_col_content() escapes the content since this version.
+    'local_table_sql' => 2026121400,
 ];

@@ -43,6 +43,7 @@ class competencies_form_element extends \MoodleQuickForm_static {
      */
     protected bool|null $_isValid = null;
     protected ?string $_value = null;
+    protected ?object $_form = null;
 
     /**
      * constructor
@@ -92,7 +93,7 @@ class competencies_form_element extends \MoodleQuickForm_static {
         global $DB, $COURSE, $OUTPUT;
 
         $hasError = $this->_isValid === false;
-        if (!$hasError && isset($this->form)) {
+        if (!$hasError && $this->_form) {
             $hasError = !empty($this->_form->_errors[$this->getName()]);
         }
 
@@ -189,7 +190,7 @@ class competencies_form_element extends \MoodleQuickForm_static {
      */
     public function onQuickFormEvent($event, $arg, &$caller) {
         // remember the form for later
-        $this->form = $caller;
+        $this->_form = $caller;
 
         $caller->setType($this->getName(), PARAM_TEXT);
 
