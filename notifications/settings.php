@@ -42,8 +42,7 @@ class settings {
                 'local_displace/notifications_enabled',
                 get_string('notifications:setting:enabled', 'local_displace'),
                 '',
-                '',
-                PARAM_INT
+                ''
             )
         );
     }
