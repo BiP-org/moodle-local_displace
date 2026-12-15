@@ -104,7 +104,7 @@ class table extends table_sql {
     }
 
     public function col_firstaccess($row) {
-        if ($row->lastaccess) {
+        if ($row->firstaccess) {
             return format_time(time() - $row->firstaccess);
         } else {
             return get_string('never');
